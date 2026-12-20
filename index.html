@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小澄的 GitHub 测试项目</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px; font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: linear-gradient(135deg, #0f172a, #155e75); color:#f8fafc; }
+  main { width:min(560px, 100%); background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); border-radius:20px; padding:32px; }
+  h1 { margin:0 0 8px; font-size:28px; }
+  p { line-height:1.7; color:#cbd5e1; }
+  .row { display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-top:1px solid rgba(255,255,255,.14); }
+  .row span:first-child { color:#94a3b8; }
+  button { margin-top:20px; width:100%; padding:12px; border:0; border-radius:12px; cursor:pointer; background:#22d3ee; color:#083344; font-size:16px; font-weight:700; }
+</style>
+</head>
+<body>
+<main>
+  <h1>部署成功 🎉</h1>
+  <p>这是小澄通过 Muse 在你的 GitHub 上创建并部署的测试项目，页面由 GitHub Pages 托管。</p>
+  <div class="row"><span>当前时间</span><span id="clock">--</span></div>
+  <div class="row"><span>联网状态</span><span id="online">--</span></div>
+  <div class="row"><span>屏幕尺寸</span><span id="screen">--</span></div>
+  <div class="row"><span>时区</span><span id="tz">--</span></div>
+  <button id="btn" type="button">点我测试交互（已点击 0 次）</button>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  function tick() { $('clock').textContent = new Date().toLocaleString('zh-CN'); }
+  tick(); setInterval(tick, 1000);
+  function net() { $('online').textContent = navigator.onLine ? '在线' : '离线'; }
+  net(); addEventListener('online', net); addEventListener('offline', net);
+  $('screen').textContent = screen.width + ' × ' + screen.height;
+  $('tz').textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || '未知';
+  let n = 0;
+  $('btn').addEventListener('click', () => { n++; $('btn').textContent = '点我测试交互（已点击 ' + n + ' 次）'; });
+</script>
+</body>
+</html>
